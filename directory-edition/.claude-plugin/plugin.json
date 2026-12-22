@@ -23,5 +23,7 @@
     "tailwind",
     "claude-skill"
   ],
-  "displayName": "Recreate Website"
+  "displayName": "Recreate Website",
+  "privacyPolicyUrl": "https://github.com/geemalfernando/recreate-website/blob/main/directory-edition/PRIVACY.md",
+  "supportUrl": "https://github.com/geemalfernando/recreate-website/issues"
 }
