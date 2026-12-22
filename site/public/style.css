@@ -24,9 +24,9 @@ section,.block{padding-block:clamp(56px,8vw,104px)}
   body{padding-left:62px}
   .tape{display:block;position:absolute;left:0;top:0;bottom:0;width:62px;background:var(--tape);overflow:hidden;font-size:.8125rem;font-weight:650;line-height:1;font-stretch:85%;font-variant-numeric:tabular-nums}
   .tape::before{content:"";position:absolute;inset:0;background:
-    repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 100px) right/34px 100px repeat-y,
-    repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 50px) right/22px 50px repeat-y,
-    repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 10px) right/10px 10px repeat-y}
+    repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 100px) right top/34px 100px repeat-y,
+    repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 50px) right top/22px 50px repeat-y,
+    repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 10px) right top/10px 10px repeat-y}
   .tape span{position:absolute;left:8px;transform:translateY(5px)}
   .tape i{position:absolute;right:0;width:62px;border-top:3px solid var(--mark)}
 }

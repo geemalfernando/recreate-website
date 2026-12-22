@@ -4,6 +4,8 @@ Give Claude a link or a screenshot. It rebuilds the design as clean HTML and CSS
 
 It does not guess. It measures the real colours, fonts, spacing and sections, writes new code, and then compares both pages at three screen sizes.
 
+**[See it on the website](https://recreate-website-sigma.vercel.app)**, with a before and after you can drag.
+
 ![A portfolio rebuilt with this skill](examples/portfolio/preview.jpg)
 
 *Rebuilt from my own [portfolio](https://my-protofolio-duskey.vercel.app/). The shape is a placeholder for my photo. The code is in [examples/portfolio](examples/portfolio/index.html).*
@@ -19,7 +21,7 @@ It does not guess. It measures the real colours, fonts, spacing and sections, wr
 
 There are two editions. This one has scripts that measure pages exactly. The folder [`directory-edition`](directory-edition) has only instructions, because the Claude directory takes scripts only from verified organisations.
 
-**Claude app:** get the zip from the website, or zip the folder `skills/recreate-website` yourself. Then upload it where you manage your skills.
+**Claude app:** [download the zip](https://recreate-website-sigma.vercel.app/install), or zip the folder `skills/recreate-website` yourself. Then upload it where you manage your skills.
 
 ## Use
 
