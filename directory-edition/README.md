@@ -27,3 +27,5 @@ It rebuilds **your own** sites fully. For other people's sites it takes the stru
 - Heavy 3D pages and pages behind a login are not rebuilt fully.
 
 The [main repository](https://github.com/geemalfernando/recreate-website) also has an edition with measuring tools and an example page. Questions and bugs: [open an issue](https://github.com/geemalfernando/recreate-website/issues).
+
+[Privacy](https://github.com/geemalfernando/recreate-website/blob/main/directory-edition/PRIVACY.md): the author gets no data.
