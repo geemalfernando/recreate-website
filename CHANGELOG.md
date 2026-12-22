@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-22
+
+- New instructions-only edition for the Claude directory
+
 ## 1.1.0 - 2026-12-22
 
 - Waits for apps that draw the page late, and stops with a clear message when a page stays empty

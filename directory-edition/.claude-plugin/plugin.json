@@ -1,0 +1,27 @@
+{
+  "name": "recreate-website",
+  "version": "1.1.1",
+  "description": "Rebuild the design of a website from a link or screenshot as clean HTML, CSS or React. Measures the look first, writes new code, then compares both pages on desktop, tablet and phone.",
+  "author": {
+    "name": "Geemal Fernando",
+    "url": "https://github.com/geemalfernando"
+  },
+  "homepage": "https://github.com/geemalfernando/recreate-website",
+  "repository": "https://github.com/geemalfernando/recreate-website",
+  "license": "MIT",
+  "keywords": [
+    "recreate-website",
+    "website-cloner",
+    "clone-website",
+    "website-to-code",
+    "url-to-html",
+    "screenshot-to-code",
+    "web-design",
+    "landing-page",
+    "html-css",
+    "react",
+    "tailwind",
+    "claude-skill"
+  ],
+  "displayName": "Recreate Website"
+}

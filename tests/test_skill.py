@@ -130,3 +130,15 @@ def test_skill_file_is_valid():
 def test_versions_agree():
     v = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
     assert f"## {v}" in (ROOT / "CHANGELOG.md").read_text()
+
+
+def test_directory_edition_has_no_scripts_and_the_same_version():
+    folder = ROOT / "directory-edition"
+    assert {f.suffix for f in folder.rglob("*") if f.is_file()} <= {".md", ".json", ".png", ""}
+    text = "\n".join(f.read_text() for f in folder.rglob("*.md"))
+    assert not re.search(r"capture\.py|compare\.py|design\.json|pip install", text)
+    skill = folder / "skills/recreate-website"
+    for ref in re.findall(r"`(references/[\w.-]+)`", (skill / "SKILL.md").read_text()):
+        assert (skill / ref).exists(), ref
+    versions = {json.loads((p / ".claude-plugin/plugin.json").read_text())["version"] for p in (ROOT, folder)}
+    assert len(versions) == 1
