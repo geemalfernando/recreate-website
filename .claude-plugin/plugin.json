@@ -1,0 +1,10 @@
+{
+  "name": "recreate-website",
+  "version": "1.0.0",
+  "description": "Rebuild the design of an existing website as clean, editable code, and compare the result with the original.",
+  "author": {"name": "Geemal Fernando", "url": "https://github.com/geemalfernando"},
+  "homepage": "https://github.com/geemalfernando/recreate-website",
+  "repository": "https://github.com/geemalfernando/recreate-website",
+  "license": "MIT",
+  "keywords": ["website", "design", "html", "css", "landing-page"]
+}
