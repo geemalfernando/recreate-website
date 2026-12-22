@@ -25,6 +25,7 @@ def site(tmp_path_factory):
     page = (FIXTURE / "index.html").read_text()
     (folder / "index.html").write_text(page)
     (folder / "login.html").write_text("<title>Sign in</title><h1>Sign in</h1><form><input type=email><input type=password><input name=cvc></form>")
+    (folder / "wide.html").write_text(page.replace("<footer>", "<footer style='width:900px'>"))
     (folder / "worse.html").write_text(page.replace("repeat(3,1fr)", "1fr").replace("padding:110px 40px", "padding:10px"))
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(SimpleHTTPRequestHandler, directory=str(folder)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -57,6 +58,11 @@ def test_same_page_matches_and_changed_page_does_not(site, captured, tmp_path):
     assert same["desktop"]["layout_match"] > 0.99
     assert worse["desktop"]["layout_match"] < 0.75
     assert (tmp_path / "a/desktop.png").exists()
+
+
+def test_too_wide_on_the_phone_is_found(site, captured, tmp_path):
+    r = compare(captured[1], site + "/wide.html", tmp_path)
+    assert r["phone"]["sideways_scroll"] and not r["desktop"]["sideways_scroll"]
 
 
 def test_login_and_payment_fields_are_reported(site, tmp_path):
