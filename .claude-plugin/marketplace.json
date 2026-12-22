@@ -1,0 +1,8 @@
+{
+  "name": "geemal-skills",
+  "owner": {"name": "Geemal Fernando"},
+  "metadata": {"description": "Skills by Geemal Fernando"},
+  "plugins": [
+    {"name": "recreate-website", "source": "./", "description": "Rebuild the design of an existing website as clean, editable code."}
+  ]
+}
