@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hill Street Cycles</title>
+<style>
+/* The plan, in one place. Change these to change the look. */
+:root{--page:#f3f6fb;--ink:#1d1b4b;--hero:#4338a8;--button:#ffd23f;--card:#fff;--band:#dfe6f7;--line:#c9d2ea;--round:14px;--wide:1120px}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 "Trebuchet MS","Source Sans 3",sans-serif;color:var(--ink);background:var(--page)}h1,h2{line-height:1.15;margin:0 0 14px}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 40px;background:var(--page);border-bottom:1px solid var(--line)}nav a{margin-left:24px;color:inherit}
+#menu{display:none;font:inherit;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit}
+.hero{padding:110px 40px;background:var(--hero);color:#fff}.hero h1{font-size:clamp(2.5rem,1.9rem + 2.4vw,4rem);line-height:1.05;margin:0 0 20px;max-width:14ch}.button{display:inline-block;padding:14px 26px;border-radius:99px;background:var(--button);color:var(--ink);font-weight:700;text-decoration:none}
+.cards{max-width:var(--wide);margin:auto;padding:80px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.card{background:var(--card);border-radius:var(--round);padding:26px;box-shadow:0 6px 24px rgb(29 27 75/.1)}.card p{margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:80px 40px;background:var(--band)}.photo{min-height:320px;border-radius:var(--round);background:#8d9be0}
+footer{padding:40px;background:var(--ink);color:#fff}a:focus-visible,button:focus-visible{outline:3px solid var(--button);outline-offset:3px}
+@media(max-width:760px){.cards,.split{grid-template-columns:1fr}#menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;background:var(--page);padding:12px 40px 20px;border-bottom:1px solid var(--line)}nav.open{display:grid;gap:10px}nav a{margin:0}}
+</style></head><body>
+<header><b>Hill Street Cycles</b><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="#repairs">Repairs</a><a href="#shop">The shop</a></nav></header>
+<main><section class="hero"><h1>Your bike fixed by Friday</h1><p>Drop it off before Tuesday evening and ride home at the weekend.</p><a class="button" href="#repairs">See the repairs</a></section>
+<section class="cards" id="repairs"><div class="card"><h2>Quick fix</h2><p>Flat tyres, loose brakes and noisy chains while you wait.</p></div><div class="card"><h2>Full service</h2><p>Every part cleaned, checked and set up like new again.</p></div><div class="card"><h2>Rebuild</h2><p>Bring the old frame from the garage and we start over.</p></div></section>
+<section class="split" id="shop"><div class="photo" role="img" aria-label="Space for a photo of the shop"></div><div><h2>The shop</h2><p>One long bench, three stands and a kettle that is always on.</p></div></section></main>
+<footer>Hill Street Cycles is a made-up shop for this example.</footer>
+<script>const m=document.getElementById("menu"),l=document.getElementById("links");m.onclick=()=>m.setAttribute("aria-expanded",l.classList.toggle("open"))</script></body></html>
