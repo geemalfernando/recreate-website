@@ -109,8 +109,10 @@ def capture(url: str, out: Path) -> dict:
 def summary(r: dict) -> str:
     d = r["screens"]["desktop"]
     pick = lambda xs, n: ", ".join(x["value"] for x in xs[:n]) or "none"
+    widest = max((s["content"]["width"] for s in d["sections"] if s["content"]), default="unknown")
     lines = [f"{d['title']} ({r['final_url']})", f"backgrounds: {pick(d['colors']['backgrounds'], 6)}", f"text: {pick(d['colors']['text'], 5)}",
-             f"fonts: {pick(d['fonts'], 3)}", f"content width: {max((s['content']['width'] for s in d['sections'] if s['content']), default='unknown')} px", f"breakpoints: {', '.join(d['breakpoints']) or 'none found'}", "sections, top to bottom:"]
+             f"fonts: {pick(d['fonts'], 3)}", f"content width: {widest} px",
+             f"breakpoints: {', '.join(d['breakpoints']) or 'none found'}", "sections, top to bottom:"]
     lines += [f"  y={s['box']['y']:<6} h={s['box']['h']:<5} {s['tag']:<8} {s['columns']} col  bg {s['background'] or '-'}  {' / '.join(h['text'] for h in s['headings'][:2])}" for s in d["sections"]]
     if r["sensitive_forms"]:
         lines.append(f"STOP AND READ references/rights.md: this page asks for {', '.join(r['sensitive_forms'])}.")
