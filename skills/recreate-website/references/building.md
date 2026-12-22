@@ -4,7 +4,7 @@
 
 **Big titles.** Use `clamp()` between the phone and the desktop size: `font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4rem)`. Set a `max-width` in `ch`, so the lines break in about the same place. Big text needs a smaller line height (1.0 to 1.15) and often slightly negative letter spacing.
 
-**Content width.** The full width is usually a coloured band, and the content inside has a `max-width`. Build both: `section` for the band, a wrapper inside for the content.
+**Content width.** The full width is usually a coloured band, and the content inside has a `max-width`. `content` in each section of `design.json` tells you where the content starts and how wide it is. Build both: `section` for the band, a wrapper inside for the content.
 
 **Columns.** Use grid. Check on the tablet picture if three columns become two or one. Don't guess.
 

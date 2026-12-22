@@ -1,8 +1,31 @@
 {
   "name": "geemal-skills",
-  "owner": {"name": "Geemal Fernando"},
-  "metadata": {"description": "Skills by Geemal Fernando"},
+  "owner": {
+    "name": "Geemal Fernando"
+  },
+  "metadata": {
+    "description": "Skills by Geemal Fernando"
+  },
   "plugins": [
-    {"name": "recreate-website", "source": "./", "description": "Rebuild the design of an existing website as clean, editable code."}
+    {
+      "name": "recreate-website",
+      "source": "./",
+      "description": "Rebuild the design of a website from a link or screenshot as clean HTML, CSS or React. Measures real colours, fonts and layout, then compares the result with the original on desktop, tablet and phone.",
+      "keywords": [
+        "recreate-website",
+        "website-cloner",
+        "clone-website",
+        "website-to-code",
+        "url-to-html",
+        "screenshot-to-code",
+        "web-design",
+        "landing-page",
+        "html-css",
+        "react",
+        "tailwind",
+        "claude-skill"
+      ],
+      "category": "design"
+    }
   ]
 }
