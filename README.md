@@ -19,7 +19,7 @@ It does not guess. It measures the real colours, fonts, spacing and sections, wr
 
 There are two editions. This one has scripts that measure pages exactly. The folder [`directory-edition`](directory-edition) has only instructions, because the Claude directory takes scripts only from verified organisations.
 
-**Claude app:** download this repo, zip the folder `skills/recreate-website`, and upload the zip where you manage your skills.
+**Claude app:** get the zip from the website, or zip the folder `skills/recreate-website` yourself. Then upload it where you manage your skills.
 
 ## Use
 
