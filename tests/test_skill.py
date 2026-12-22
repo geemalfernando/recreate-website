@@ -25,6 +25,9 @@ def site(tmp_path_factory):
     page = (FIXTURE / "index.html").read_text()
     (folder / "index.html").write_text(page)
     (folder / "login.html").write_text("<title>Sign in</title><h1>Sign in</h1><form><input type=email><input type=password><input name=cvc></form>")
+    (folder / "late.html").write_text("<title>App</title><div id=root></div><script>setTimeout(()=>{root.innerHTML='<section style=height:500px><h1>Late</h1></section><section style=height:300px>two</section>'},1500)</script>")
+    (folder / "empty.html").write_text("<title>Nothing</title>")
+    (folder / "one.html").write_text("<title>One</title><header style='position:sticky;top:0;height:0'><nav style='height:50px'>Menu</nav></header><main><section style='height:300px'>Only one</section></main>")
     (folder / "wide.html").write_text(page.replace("<footer>", "<footer style='width:900px'>"))
     (folder / "worse.html").write_text(page.replace("repeat(3,1fr)", "1fr").replace("padding:110px 40px", "padding:10px"))
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(SimpleHTTPRequestHandler, directory=str(folder)))
@@ -70,9 +73,34 @@ def test_login_and_payment_fields_are_reported(site, tmp_path):
     assert r["sensitive_forms"] == ["password", "payment"] and "STOP AND READ" in summary(r)
 
 
+def test_app_that_draws_late_is_captured(site, tmp_path):
+    d = capture(site + "/late.html", tmp_path)["screens"]["desktop"]
+    assert [s["headings"][0]["text"] for s in d["sections"] if s["headings"]] == ["Late"] and len(d["sections"]) == 2
+
+
+def test_empty_page_stops(site, tmp_path):
+    with pytest.raises(SystemExit, match="stayed empty"):
+        capture(site + "/empty.html", tmp_path)
+
+
+def test_floating_menu_and_single_section_are_found(site, tmp_path):
+    d = capture(site + "/one.html", tmp_path)["screens"]["desktop"]
+    assert [s["tag"] for s in d["sections"]] == ["nav", "section"]
+
+
+def test_content_width_inside_a_full_band(captured):
+    cards = captured[0]["screens"]["desktop"]["sections"][2]
+    assert cards["box"]["w"] == 1120 and 950 < cards["content"]["width"] < 1040
+
+
 def test_error_page_stops(site, tmp_path):
     with pytest.raises(SystemExit, match="error 404"):
         capture(site + "/nothing.html", tmp_path)
+
+
+def test_unreachable_site_gives_a_clear_message(tmp_path):
+    with pytest.raises(SystemExit, match="could not open"):
+        capture("http://127.0.0.1:1/", tmp_path)
 
 
 @pytest.mark.parametrize("url", ["file:///etc/passwd", "example.com", "javascript:alert(1)"])

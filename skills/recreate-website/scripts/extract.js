@@ -28,16 +28,22 @@
   let root = document.querySelector("main") || document.body;
   const big = e => [...e.children].filter(c => vis(c) && c.getBoundingClientRect().height > 60 && c.getBoundingClientRect().width > innerWidth * 0.4);
   while (big(root).length === 1) root = big(root)[0];
-  const outside = [...document.querySelectorAll("header, footer, nav")].filter(e => vis(e) && !root.contains(e) && !e.parentElement.closest("header, footer, nav"));
-  const blocks = [...new Set([...outside, ...big(root)])].sort((a, b) => box(a).y - box(b).y).slice(0, 40);
+  const bars = [...document.querySelectorAll("header, footer, nav")].filter(e => vis(e) && !root.contains(e) && !e.contains(root));
+  // keep only the outer bar. A header with height 0 around a floating menu is not visible, so then the menu counts
+  const outside = bars.filter(e => !bars.some(o => o !== e && o.contains(e)));
+  const inside = big(root);
+  const blocks = [...new Set([...outside, ...(inside.length ? inside : vis(root) && root.innerText.trim() ? [root] : [])])].sort((a, b) => box(a).y - box(b).y).slice(0, 40);
   const columns = e => { let best = 1; for (const c of [e, ...e.querySelectorAll("*")].slice(0, 400)) { const s = getComputedStyle(c); if (!/flex|grid/.test(s.display)) continue; const kids = [...c.children].filter(vis).map(k => k.getBoundingClientRect()).filter(k => k.width > 80 && k.height > 40); if (kids.length > 1) best = Math.max(best, kids.filter(k => Math.abs(k.top - kids[0].top) < 12).length); } return best; };
+  // where the real content starts and ends, because a section is often a full width band around it
+  const content = e => { const r = [...e.querySelectorAll("h1,h2,h3,p,li,img,a,button,input")].filter(vis).slice(0, 300).map(k => k.getBoundingClientRect()).filter(k => k.left >= 0 && k.right <= innerWidth + 1); return r.length ? { left: Math.round(Math.min(...r.map(k => k.left))), width: Math.round(Math.max(...r.map(k => k.right)) - Math.min(...r.map(k => k.left))) } : null; };
   const sections = blocks.map(e => { const s = getComputedStyle(e); return {
+    content: content(e),
     tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || undefined, box: box(e), background: hex(s.backgroundColor), has_background_image: s.backgroundImage !== "none",
     sticky: /sticky|fixed/.test(s.position), padding: s.padding, columns: columns(e),
-    headings: [...e.querySelectorAll("h1,h2,h3")].filter(vis).slice(0, 8).map(h => ({ level: h.tagName, text: h.innerText.trim().slice(0, 60) })),
+    headings: [...e.querySelectorAll("h1,h2,h3")].filter(vis).slice(0, 8).map(h => ({ level: h.tagName, text: h.innerText.replace(/\s+/g, " ").trim().slice(0, 60) })),
     words: (e.innerText || "").split(/\s+/).filter(Boolean).length,
     counts: Object.fromEntries(["a", "button", "img", "svg", "video", "form", "input", "li", "table"].map(t => [t, e.querySelectorAll(t).length]).filter(x => x[1])) }; });
-  const widths = {}; for (const e of all) { const m = getComputedStyle(e).maxWidth; if (/px$/.test(m) && parseFloat(m) >= 480) add(widths, m); }
+  const widths = {}; for (const e of all) { const m = getComputedStyle(e).maxWidth; if (/px$/.test(m) && parseFloat(m) >= 480) add(widths, Math.round(parseFloat(m)) + "px"); }
   const points = new Set(); let unreadable = 0;
   for (const sheet of document.styleSheets) { try { for (const r of sheet.cssRules) if (r.media) for (const m of r.media.mediaText.matchAll(/(?:width[^)]*?)(\d+(?:\.\d+)?(?:px|em|rem))/g)) points.add(m[1]); } catch { unreadable++; } }
   const inputs = [...document.querySelectorAll("input")];
