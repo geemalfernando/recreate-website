@@ -1,5 +1,9 @@
 # Changelog
 
+## Website and install - 2026-12-23
+
+- One install command for Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding tools
+
 ## 1.1.1 - 2026-12-22
 
 - New instructions-only edition for the Claude directory

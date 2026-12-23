@@ -35,16 +35,28 @@ const first = "/plugin marketplace add geemalfernando/recreate-website", second 
 const command = t => `<div class="code"><pre><code>${t}</code></pre><button class="copy" data-text="${t}">Copy</button></div>`;
 const links = [["/how-it-works", "How it works"], ["/install", "Install"], ["/rules", "What you can copy"], ["https://github.com/geemalfernando/recreate-website", "GitHub"]];
 
+const NAME = "Recreate Website", REPO = "https://github.com/geemalfernando/recreate-website";
+
+/** What search engines read about a page: a short fact sheet in the schema.org format. */
+const facts = (path, title, description) => JSON.stringify({ "@context": "https://schema.org", ...(path === "/" ? {
+  "@type": "SoftwareApplication", name: NAME, description, url: `${site}/`, image: `${site}/img/share.png`, applicationCategory: "DeveloperApplication",
+  softwareVersion: version, license: "https://spdx.org/licenses/MIT.html", downloadUrl: `${site}/install`, sameAs: REPO, operatingSystem: "Windows, macOS, Linux",
+  isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+  author: { "@type": "Person", name: "Geemal Fernando", url: "https://my-protofolio-duskey.vercel.app/" },
+} : {
+  "@type": "BreadcrumbList", itemListElement: [[NAME, "/"], [title, path]].map(([name, at], i) => ({ "@type": "ListItem", position: i + 1, name, item: site + at })),
+}) }).replaceAll("<", "\\u003c");
+
 const page = (path, title, description, body) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${path === "/" ? title : `${title} | Recreate Website`}</title><meta name="description" content="${description}">
-${path === "/404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site}${path}">`}
-<meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:image" content="${site}/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<title>${path === "/" ? title : `${title} | ${NAME}`}</title><meta name="description" content="${description}">
+${path === "/404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site}${path}"><meta property="og:url" content="${site}${path}"><script type="application/ld+json">${facts(path, title, description)}</script>`}
+<meta property="og:type" content="website"><meta property="og:site_name" content="${NAME}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:image" content="${site}/img/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${NAME}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script src="/site.js" type="module"></script></head>
 <body><a class="skip" href="#main">Skip to the text</a><div class="tape" aria-hidden="true"></div>
 <header><div class="wrap"><a class="name" href="/">Recreate Website</a><nav aria-label="Main">${links.map(([u, t]) => `<a href="${u}"${u === path ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div></header>
 <main id="main">${body}</main>
-<footer><div class="wrap"><p>Made by <a href="https://my-protofolio-duskey.vercel.app/">Geemal Fernando</a>, an IT student in Moratuwa, Sri Lanka, with help from Claude.<br>Not an official Anthropic product.</p><ul><li><a href="/rules#privacy">Privacy</a></li><li><a href="https://github.com/geemalfernando/recreate-website/blob/main/CHANGELOG.md">What's new</a></li><li><a href="https://github.com/geemalfernando/recreate-website/issues">Report a problem</a></li></ul></div></footer></body></html>
+<footer><div class="wrap"><p>Made by <a href="https://my-protofolio-duskey.vercel.app/">Geemal Fernando</a>, an IT student in Moratuwa, Sri Lanka, with help from Claude.<br>Not an official product of any of the companies named here.<br>Also by me: <a href="https://toolguard-ai-omega.vercel.app">ToolGuard</a>, <a href="https://nightshift-ai-ashen.vercel.app">NightShift</a>, <a href="https://surerag.vercel.app">SureRAG</a> and <a href="https://ethical-hacking-skill.vercel.app">Ethical Hacking</a>.</p><ul><li><a href="/rules#privacy">Privacy</a></li><li><a href="https://github.com/geemalfernando/recreate-website/blob/main/CHANGELOG.md">What's new</a></li><li><a href="https://github.com/geemalfernando/recreate-website/issues">Report a problem</a></li></ul></div></footer></body></html>
 `;
 
 await rm(out, { recursive: true, force: true });
@@ -57,12 +69,13 @@ for (const file of (await readdir(join(here, "pages"))).sort()) {
   const text = await readFile(join(here, "pages", file), "utf8");
   const [, title, description] = text.match(/^<!-- title: (.+)\ndescription: (.+) -->\n/) ?? [];
   if (!title) throw new Error(`${file} needs a title and a description at the top`);
+  if (title.length > 65 || description.length > 165) throw new Error(`${file}: search results would cut the title or the description`);
   const name = file.replace(".html", ""), path = name === "index" ? "/" : `/${name}`;
-  const body = text.replace(/^<!--[\s\S]*?-->\n/, "").replace("{{commands}}", command(first) + command(second)).replace("{{version}}", version).replace("{{size}}", Math.ceil(download.length / 1024));
+  const body = text.replace(/^<!--[\s\S]*?-->\n/, "").replace("{{npx}}", command("npx skills add geemalfernando/recreate-website")).replace("{{commands}}", command(first) + command(second)).replace("{{version}}", version).replace("{{size}}", Math.ceil(download.length / 1024));
   if (body.includes("{{")) throw new Error(`${file} has a placeholder that nobody fills`);
   await writeFile(join(out, file), page(path, title, description, body));
   if (name !== "404") paths.push(path);
 }
-await writeFile(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p => `<url><loc>${site}${p}</loc></url>`).join("")}</urlset>\n`);
+await writeFile(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.sort().map(p => `<url><loc>${site}${p}</loc></url>`).join("")}</urlset>\n`);
 await writeFile(join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`built ${paths.length} pages and the 404, skill ${version}, zip ${download.length} bytes`);

@@ -1,6 +1,6 @@
-# Recreate Website: a Claude skill that turns a website into clean code
+# Recreate Website: an AI skill that turns a website into clean code
 
-Give Claude a link or a screenshot. It rebuilds the design as clean HTML and CSS, React, Next.js or Tailwind that you can edit. Good for rebuilding your old site, starting a landing page from a layout you like, or turning a screenshot into code.
+Give your AI coding tool a link or a screenshot. It rebuilds the design as clean HTML and CSS, React, Next.js or Tailwind that you can edit. Good for rebuilding your old site, starting a landing page from a layout you like, or turning a screenshot into code.
 
 It does not guess. It measures the real colours, fonts, spacing and sections, writes new code, and then compares both pages at three screen sizes.
 
@@ -12,7 +12,17 @@ It does not guess. It measures the real colours, fonts, spacing and sections, wr
 
 ## Install
 
-**Claude Code**
+**In any AI coding tool** (Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, OpenCode, Cline, Claude Code and more), run this in your project:
+
+```
+npx skills add geemalfernando/recreate-website
+```
+
+It asks which tools you use. You need Node.js. The installer is the open [skills tool from Vercel](https://github.com/vercel-labs/skills), which counts installs without names. Set `DISABLE_TELEMETRY=1` to turn that off.
+
+**By hand:** copy the folder [`skills/recreate-website`](skills/recreate-website) into `.agents/skills/` in your project.
+
+**As a Claude Code plugin**
 
 ```
 /plugin marketplace add geemalfernando/recreate-website
@@ -37,7 +47,7 @@ Everything is readable in [`scripts`](skills/recreate-website/scripts).
 
 - `capture.py` opens the address you give it in a browser without your logins, takes three screenshots, and saves them with `design.json` in a folder of your project.
 - `compare.py` opens your new page and the saved pictures, and writes side-by-side pictures.
-- Claude may ask to run `pip install` for Playwright, Pillow and NumPy, in fixed versions.
+- Your AI tool may ask to run `pip install` for Playwright, Pillow and NumPy, in fixed versions.
 
 It sends nothing to me or to any other server, has no tracking, needs no keys, and does not go around bot checks or logins.
 
@@ -48,7 +58,7 @@ It rebuilds **your own** sites fully. For other people's sites it takes the stru
 ## Good to know
 
 - The scripts need Python, a browser, and the three packages above.
-- Many chat sandboxes can't open websites. Then Claude uses its browser tool or your screenshots, which is less exact.
+- Many chat sandboxes can't open websites. Then the AI uses its browser tool or your screenshots, which is less exact.
 - If a site shows a bot check, the skill stops and asks for screenshots.
 - Pages behind a login, very long pages (over 12,000 pixels) and heavy 3D or canvas pages are not captured fully.
 - `layout_match` compares the big shapes only. Your eyes decide.
