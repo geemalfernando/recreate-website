@@ -2,4 +2,4 @@ playwright>=1.49
 pillow>=11
 numpy>=2
 pytest>=8
-ruff>=0.14
+ruff>=0.17.8
