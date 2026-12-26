@@ -57,7 +57,7 @@ Use the stack the user asked for. If they didn't say, make one `index.html` with
 python <skill folder>/scripts/compare.py capture index.html --out compare
 ```
 
-Look at the side-by-side pictures `compare/desktop.png`, `tablet.png` and `phone.png`. Fix the biggest visible difference first: section order and height, then columns, then type size, then colours and small details. Two rounds are normally enough.
+Look at the side-by-side pictures `compare/desktop.png`, `tablet.png` and `phone.png`. `different` in the result lists the areas that do not match, from top to bottom, with the section where each one starts. Begin with the top one, because a wrong height moves everything below it. Then run it again. Fix in this order: section order and height, then columns, then type size, then colours and small details. Two rounds are normally enough.
 
 `layout_match` goes from 0 to 1. It is a hint, not a goal: different pictures and words lower it even when the page is good. For their own site with the same content, look closer if it is under 0.7. `sideways_scroll: true` on the phone is always a bug.
 
