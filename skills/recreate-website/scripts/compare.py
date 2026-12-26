@@ -56,9 +56,8 @@ def different_areas(a: Image.Image, b: Image.Image, sections: list[dict], most: 
     out = []
     for start, end in groups:
         top, bottom = round(start * px), round(end * px)
-        inside = lambda s: min(bottom, s["box"]["y"] + s["box"]["h"]) - max(top, s["box"]["y"])
         # a band can touch the end of the section before, so ask for a real part of it
-        first = next((s for s in sections if inside(s) >= min(120, s["box"]["h"] / 2)), None)
+        first = next((s for s in sections if min(bottom, s["box"]["y"] + s["box"]["h"]) - max(top, s["box"]["y"]) >= min(120, s["box"]["h"] / 2)), None)
         name = " ".join([first["tag"], *(repr(h["text"][:60]) for h in first["headings"][:1])]) if first else "after the end of the old page"
         out.append({"from_y": top, "to_y": bottom, "match": round(float(rows[start:end].mean()), 3), "starts_in": name})
     return out[:most]
