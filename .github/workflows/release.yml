@@ -1,4 +1,4 @@
-# Push a tag like v1.2.0, and this makes the release. Nothing is built on somebody's laptop.
+# Push a tag like v1.2.0, or publish a new release on the website, and this does the rest. Nothing is built on somebody's laptop.
 name: release
 on:
   push:
@@ -30,6 +30,10 @@ jobs:
         run: |
           awk -v v="## ${GITHUB_REF_NAME#v} " 'index($0, "## ") == 1 {on = index($0, v) == 1; next} on' CHANGELOG.md > notes.md
           grep -q . notes.md   # no notes, no release
-      - run: gh release create "$GITHUB_REF_NAME" pack/* --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+      - name: Make the release, or fill the one that was made on the website
+        run: |
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          gh release upload "$GITHUB_REF_NAME" pack/* --clobber
+          gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
