@@ -1,7 +1,8 @@
 # Changelog
 
-## Next
+## 1.2.0 - 2026-12-26
 
+- Every release has a `.skill` and a `.zip` file with their hashes
 - `compare.py` says where the pages are different, and in which section it starts
 
 ## Website and install - 2026-12-23

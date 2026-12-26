@@ -1,6 +1,6 @@
 {
   "name": "recreate-website",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Rebuild the design of a website from a link or screenshot as clean HTML, CSS or React. Measures the look first, writes new code, then compares both pages on desktop, tablet and phone.",
   "author": {
     "name": "Geemal Fernando",
