@@ -1,0 +1,35 @@
+# Push a tag like v1.2.0, and this makes the release. Nothing is built on somebody's laptop.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: The tag must be the version in the plugin
+        run: test "v$(python -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')" = "$GITHUB_REF_NAME"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: ruff check . && pytest -q
+      - name: Pack it and look inside
+        run: |
+          node site/build.mjs
+          mkdir pack && cp site/dist/recreate-website.zip pack/ && cp site/dist/recreate-website.zip pack/recreate-website.skill
+          cd pack && unzip -l recreate-website.skill | grep -q "recreate-website/SKILL.md" && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - name: Notes for this version from the changelog
+        run: |
+          awk -v v="## ${GITHUB_REF_NAME#v} " 'index($0, "## ") == 1 {on = index($0, v) == 1; next} on' CHANGELOG.md > notes.md
+          grep -q . notes.md   # no notes, no release
+      - run: gh release create "$GITHUB_REF_NAME" pack/* --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
