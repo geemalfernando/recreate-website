@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- `compare.py` says where the pages are different, and in which section it starts
+
 ## Website and install - 2026-12-23
 
 - One install command for Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding tools

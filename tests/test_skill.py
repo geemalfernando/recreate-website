@@ -29,6 +29,8 @@ def site(tmp_path_factory):
     (folder / "empty.html").write_text("<title>Nothing</title>")
     (folder / "one.html").write_text("<title>One</title><header style='position:sticky;top:0;height:0'><nav style='height:50px'>Menu</nav></header><main><section style='height:300px'>Only one</section></main>")
     (folder / "wide.html").write_text(page.replace("<footer>", "<footer style='width:900px'>"))
+    (folder / "cards.html").write_text(page.replace("repeat(3,1fr)", "1fr"))
+    (folder / "longer.html").write_text(page.replace("</footer>", "</footer><div style='height:900px;background:#123'>more</div>"))
     (folder / "worse.html").write_text(page.replace("repeat(3,1fr)", "1fr").replace("padding:110px 40px", "padding:10px"))
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(SimpleHTTPRequestHandler, directory=str(folder)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -61,6 +63,15 @@ def test_same_page_matches_and_changed_page_does_not(site, captured, tmp_path):
     assert same["desktop"]["layout_match"] > 0.99
     assert worse["desktop"]["layout_match"] < 0.75
     assert (tmp_path / "a/desktop.png").exists()
+
+
+def test_report_says_where_the_difference_starts(site, captured, tmp_path):
+    assert all(x["different"] == [] for x in compare(captured[1], site, tmp_path / "same").values())
+    # the cards are under each other now, so everything below them moves too
+    cards = compare(captured[1], site + "/cards.html", tmp_path / "cards")["desktop"]["different"]
+    assert cards[0]["starts_in"] == "section 'Beginner'" and 300 < cards[0]["from_y"] < 700
+    longer = compare(captured[1], site + "/longer.html", tmp_path / "longer")["desktop"]["different"]
+    assert longer[-1]["to_y"] > captured[0]["screens"]["desktop"]["page_height"] and longer[0]["from_y"] > 1000
 
 
 def test_too_wide_on_the_phone_is_found(site, captured, tmp_path):
